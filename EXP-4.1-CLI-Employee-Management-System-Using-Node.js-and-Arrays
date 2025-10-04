@@ -1,0 +1,58 @@
+const readline = require('readline');
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+});
+
+let employees = [
+  { name: 'Alice', id: 'E101' },
+  { name: 'Bob', id: 'E102' },
+  { name: 'Charlie', id: 'E103' }
+];
+
+function showMenu() {
+    console.log('\nEmployee Management System');
+  console.log('1. Add Employee');
+  console.log('2. List Employees');
+  console.log('3. Remove Employee');
+  console.log('4. Exit');
+  rl.question('Enter your choice: ', handleMenu);
+}
+
+function handleMenu(choice) {
+  switch (choice.trim()) {
+    case '1':
+        rl.question('Enter employee name: ', (name) => {
+            const id = 'E' + (employees.length + 101);
+            employees.push({ name, id });
+            console.log(`Employee added: ${name} (ID: ${id})`);
+            showMenu();
+          });
+          break;
+    
+        case '2':
+          console.log('\nEmployee List:');
+          employees.forEach(emp => console.log(`${emp.id} - ${emp.name}`));
+          showMenu();
+          break;
+          case '3':
+      rl.question('Enter employee ID to remove: ', (id) => {
+        employees = employees.filter(emp => emp.id !== id);
+        console.log(`Employee with ID ${id} removed.`);
+        showMenu();
+      });
+      break;
+      case '4':
+        console.log('Exiting...');
+        rl.close();
+        break;
+  
+      default:
+        console.log('Invalid choice, try again.');
+        showMenu();
+    }
+  }
+  
+  // Start menu
+  showMenu();
